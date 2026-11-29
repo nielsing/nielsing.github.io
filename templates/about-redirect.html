@@ -2,6 +2,7 @@
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="{{ get_url(path='favicon.ico', cachebust=true) }}">
   <title>{{ page.title }} · {{ config.title }}</title>
   <link rel="canonical" href="{{ get_url(path='/', trailing_slash=true) }}#about">
   <script>location.replace("../" + (location.hash || "#about"));</script>

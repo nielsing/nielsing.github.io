@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181926">
+  <link rel="icon" href="{{ get_url(path='favicon.ico', cachebust=true) }}">
   <title>{% block title %}{% if page %}{{ page.title }} · {% endif %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% if page and page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
   {% if current_url %}<link rel="canonical" href="{{ current_url }}">{% endif %}
