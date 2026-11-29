@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}404 · Page not found · {{ config.title }}{% endblock title %}
+{% block masthead %}
+  <div class="error-art" aria-hidden="true">
+<pre class="error-digits">         ▄███▌         ▄▄████████████▄▄                ▄███▌
+        ▟████▌       ▄██▀▀▀▀▀▀▀▀▀▀▀▀▀▀██▄             ▟████▌
+      ▗██▀▐██▌      ▟██▘              ▝██▙          ▗██▀▐██▌
+     ▟██▀ ▐██▌      ██▌                ▐██         ▟██▀ ▐██▌
+   ▗███▘  ▐██▌      ██▌                ▐██       ▗███▘  ▐██▌
+  ▟██▀    ▐██▌      ██▌                ▐██      ▟██▀    ▐██▌
+▗███▙▄▄▄▄▄▟██▙▄▄    ██▌                ▐██    ▗███▙▄▄▄▄▄▟██▙▄▄
+▐██████████████▛    ██▌                ▐██    ▐██████████████▛
+ ▀▀▀▀▀▀▀▀▀▜██▛▀     ███▖              ▗███     ▀▀▀▀▀▀▀▀▀▜██▛▀
+          ▐██▌      ▐███▄▄▄▄▄▄▄▄▄▄▄▄▄▄███▌              ▐██▌
+          ▐██▌      ▐██▟▟▟▟▟█████████▛ ▄█▌              ▐██▌
+          ▝▀▀▘       ▀▀▀▀▀▀▀▀████▀▀▀▀▀▀▀▀               ▝▀▀▘
+                             ████
+                         ▂▄▄▟████▙▄▄▂</pre>
+    <div class="error-screen"><span>ERROR</span></div>
+  </div>
+{% endblock masthead %}
+{% block content %}
+  <div class="not-found">
+    <h1 aria-label="404: Page not found">Page not found</h1>
+    <a class="brackets" href="{{ get_url(path='/', trailing_slash=true) }}" aria-label="cd ~ (back to posts)">cd ~</a>
+  </div>
+{% endblock content %}

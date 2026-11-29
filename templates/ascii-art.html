@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ section.title }} · {{ config.title }}</title>
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+</head>
+<body class="art-sheet">
+  <main>{{ section.content | safe }}</main>
+</body>
+</html>

@@ -1,0 +1,413 @@
+@font-face {
+  font-family: "Noto Sans Mono";
+  src: url("fonts/noto-sans-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* TopazPlus A500 by dMG of Trueschool and Divine Stylers. */
+@font-face {
+  font-family: "TopazPlus A500";
+  src: url("fonts/amigafonts/ttf/TopazPlus_a500_v1.0.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* Webfonts from https://github.com/ryanoasis/nerd-fonts/tree/v3.5.1/patched-fonts/Hack */
+@font-face {
+  font-family: "Hack Nerd Font Mono";
+  src: url("fonts/hack-nerd-mono/regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hack Nerd Font Mono";
+  src: url("fonts/hack-nerd-mono/italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hack Nerd Font Mono";
+  src: url("fonts/hack-nerd-mono/bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hack Nerd Font Mono";
+  src: url("fonts/hack-nerd-mono/bolditalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+/* All four text faces share one on-demand set of terminal and developer icons. */
+@font-face {
+  font-family: "Hack Nerd Symbols";
+  src: url("fonts/hack-nerd-mono/symbols.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-FFFFD, U+100000-10FFFD;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --crust: #181926;
+  --base: #24273a;
+  --line: #494d64;
+  --muted: #a5adcb;
+  --text: #cad3f5;
+  --blue: #8aadf4;
+  --mauve: #c6a0f6;
+  --system-mono: ui-monospace, "DejaVu Sans Mono", Consolas, monospace;
+  --mono: "Noto Sans Mono", var(--system-mono);
+  --topaz: "TopazPlus A500", var(--mono);
+  font-family: var(--mono);
+  color: var(--text);
+  background: var(--crust);
+}
+
+* { box-sizing: border-box; }
+body { max-width: 50rem; margin: 0 auto; padding: 0 1.25rem; }
+body:has(.index-frame, .post) {
+  --reading-width: 80ch;
+  --frame-padding: clamp(.75rem, 3vw, 2rem);
+  /* Allow for the page gutters, frame padding and both sides of the border. */
+  --page-width: calc(var(--reading-width) + 2.5rem + 2 * var(--frame-padding) + 2px);
+  max-width: var(--page-width);
+}
+a { color: var(--blue); text-underline-offset: .23em; }
+a:visited { color: var(--mauve); }
+a:where(:not(.wordmark)):hover { color: var(--mauve); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--mauve); outline-offset: 4px; }
+::selection { color: var(--crust); background: var(--blue); }
+
+.masthead {
+  container-type: inline-size;
+  padding-top: clamp(3rem, 8vw, 6.5rem);
+  text-align: center;
+}
+.wordmark {
+  display: inline-block;
+  vertical-align: top;
+  text-decoration: none;
+}
+.wordmark pre {
+  width: max-content;
+  margin: 0;
+  color: var(--blue);
+  font: normal min(.67rem, 1.95cqi)/1 "Hack Nerd Font Mono", var(--system-mono);
+  text-align: left;
+  transform: skewX(-14deg);
+  filter: drop-shadow(-.05em -.05em 0 var(--mauve))
+          drop-shadow(.15em .23em 0 var(--mauve))
+          drop-shadow(.14em .18em 0 var(--mauve));
+}
+/* Center the ink, including the wordmark's lower-right shadow. */
+.home .wordmark pre { translate: -.12em; }
+.compact-mark { display: none; }
+.detail .masthead { padding-top: clamp(2rem, 5vw, 3.5rem); }
+@media (max-width: 37rem) {
+  .wide-mark { display: none; }
+  .wordmark .compact-mark {
+    display: block;
+    font-size: min(.8rem, 2.65cqi);
+  }
+}
+
+.home main, .article-head, footer { text-align: center; }
+.home :is(a, time) { font-family: var(--topaz); }
+body:has(#contours) { isolation: isolate; }
+#contours {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  --contour-edge: calc((100% - var(--page-width)) / 2 - 2.5rem);
+  --left-contour-edge: calc(var(--contour-edge) - var(--left-contour-shift, 0px));
+  mask-image: linear-gradient(to right,
+    black calc(var(--left-contour-edge) - 2rem), transparent var(--left-contour-edge),
+    transparent calc(100% - var(--contour-edge)), black calc(100% - var(--contour-edge) + 2rem));
+}
+#contour-motion {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-family: var(--topaz);
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  cursor: pointer;
+}
+#contour-motion:hover { color: var(--mauve); }
+@media print, (width < 64rem) {
+  #contours, #contour-motion { display: none; }
+}
+.masthead:has(.error-art) { padding-top: clamp(3rem, 16svh, 10rem); }
+.error-art {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  font: min(1rem, 2.45cqi)/1 "Hack Nerd Font Mono", var(--system-mono);
+  text-align: left;
+}
+.error-art pre { margin: 0; font: inherit; }
+.error-digits {
+  color: var(--blue);
+  filter: drop-shadow(.12em .16em 0 var(--mauve));
+}
+.error-screen {
+  position: absolute;
+  /* Fit the opening in the drawing using its character and line sizes. */
+  inset: 2.1em 23.75ch auto;
+  height: 6.8em;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.error-screen span {
+  font: 1.65em/1 var(--topaz);
+  color: var(--mauve);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .error-screen span {
+    place-self: start;
+    animation: bounce-x 3.1s linear -1.4s infinite alternate,
+               bounce-y 2.3s linear -.8s infinite alternate;
+  }
+}
+@keyframes bounce-x {
+  from { translate: 0 0; }
+  to { translate: calc(100cqw - 100%) 0; }
+}
+@keyframes bounce-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100cqh - 100%)); }
+}
+.not-found { margin: 2.25rem auto 0; font-family: var(--topaz); }
+.not-found h1 { margin: 0 0 1rem; font: normal clamp(1.4rem, 3vw, 1.75rem)/1.2 var(--topaz); }
+.not-found .brackets { font-size: 1rem; }
+.brackets { display: inline-block; font-size: .875rem; text-decoration: none; }
+.brackets::before, .brackets::after { color: var(--muted); }
+.brackets::before { content: "[ "; }
+.brackets::after { content: " ]"; }
+.index-frame {
+  position: relative;
+  margin-top: 3rem;
+  border: 1px dashed var(--line);
+  background: var(--crust);
+  scroll-margin-top: 1.5rem;
+}
+.index-frame + .index-frame { margin-top: 2rem; }
+.frame-edge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 0;
+  margin-inline: -.5ch;
+  color: var(--muted);
+  line-height: 1;
+}
+.frame-edge::before, .frame-edge::after { content: "+"; background: var(--crust); }
+.index-frame > :is(h1, h2) {
+  position: absolute;
+  top: 0;
+  inset-inline-start: .625rem;
+  transform: translateY(-50%);
+  margin: 0;
+  padding-inline: .4em;
+  background: var(--crust);
+  font: bold 1.125rem/1 var(--topaz);
+}
+.index-frame > :is(h1, h2) > [aria-hidden] { color: var(--muted); }
+.about-content {
+  padding: 1.25rem var(--frame-padding);
+  font: 1rem/1.5 var(--topaz);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.about-content h3 { margin: 0 0 .4rem; font: inherit; }
+.about-content ul { margin: 0; padding-inline-start: 1.5em; }
+.about-content ul + h3 { margin-top: 1.25rem; }
+.about-content li::marker { color: var(--muted); }
+.post-list { list-style: none; margin: 0; padding: .5rem var(--frame-padding); }
+.post-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: baseline;
+  column-gap: clamp(.75rem, 2vw, 1.5rem);
+  padding: .95rem 0;
+  text-align: start;
+}
+.post-list h2 {
+  margin: 0;
+  font: normal 1rem/1.5 var(--topaz);
+  overflow-wrap: anywhere;
+}
+.post-list time { white-space: nowrap; }
+.post-list a { text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+.post-list a:hover { text-decoration-color: currentColor; }
+time, figcaption, footer { color: var(--muted); font-size: .85rem; }
+footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border-top: 1px dashed var(--line);
+  padding: 1.35rem 0 3rem;
+}
+footer a { color: var(--muted); }
+.home footer { border-top: 0; padding-top: 1.75rem; }
+body:has(.post) footer {
+  border-top: 0;
+  padding-top: 1rem;
+  font-family: var(--topaz);
+}
+
+.article-head { padding: 1.4rem 0 2rem; border-bottom: 1px dashed var(--line); }
+.article-head h1 {
+  max-width: 30ch;
+  margin: 1.5rem auto .65rem;
+  font-size: clamp(1.55rem, 4vw, 2.2rem);
+  line-height: 1.25;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.post :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--topaz);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.post { margin-block-start: 2rem; }
+.post-frame { border: 1px dashed var(--line); }
+.post-title {
+  position: relative;
+  width: fit-content;
+  margin: 0 var(--frame-padding) -.625em;
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.post-title span {
+  padding-inline: .35em;
+  background: var(--crust);
+  box-decoration-break: clone;
+}
+.post-title span::before { content: "[\a0" / ""; color: var(--muted); }
+.post-title span::after { content: "\a0]" / ""; color: var(--muted); }
+.post-date {
+  display: block;
+  width: fit-content;
+  margin-top: 1.125rem;
+  margin-inline-start: auto;
+  padding: .4em .8em;
+  border-block: 1px dashed var(--line);
+  border-inline-start: 1px dashed var(--line);
+  background: var(--base);
+  font: 1rem/1.25 var(--topaz);
+}
+.prose {
+  max-width: 70ch;
+  margin: 2rem auto 3.5rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.post .prose { max-width: var(--reading-width); margin: 2rem var(--frame-padding); }
+.intro-art {
+  container-type: inline-size;
+  margin: 2rem var(--frame-padding) 1.25rem;
+  text-align: center;
+}
+.intro-art + .prose { margin-top: 0; }
+.ascii-art {
+  width: max-content;
+  margin: 0 auto;
+  color: var(--text);
+  font: 1rem/1.2 "Hack Nerd Font Mono", var(--system-mono);
+  text-align: left;
+}
+/* Hack's character cells are about 0.6em wide. */
+.intro-art .ascii-art { font-size: min(1rem, calc(164cqi / var(--columns, 80))); }
+.ascii-art.yellow, .ascii-art .yellow { color: #eed49f; }
+.ascii-art .overlay-1 { color: #8087a2; }
+.ascii-art .peach { color: #f5a97f; }
+.ascii-art .maroon { color: #ee99a0; }
+.ascii-art .rosewater { color: #f4dbd6; }
+.ascii-art .blue { color: var(--blue); }
+.ascii-art .sapphire { color: #7dc4e4; }
+.ascii-art .red { color: #ed8796; }
+.ascii-art .sky { color: #91d7e3; }
+.ascii-art .teal { color: #8bd5ca; }
+.art-sheet { padding-block: 2rem; }
+.art-sheet main { overflow-x: auto; }
+.post .prose :is(p, li) { text-align: justify; hyphens: auto; }
+.prose :is(h2, h3, h4, h5, h6) { margin: 2em 0 .65em; line-height: 1.35; }
+.prose h2 { font-size: 1.4rem; }
+.prose h3 { font-size: 1.18rem; }
+.prose :is(p, ul, ol, table, pre, blockquote, figure) { margin: 0 0 1.25rem; }
+.prose :is(ol, ul) { padding-left: 1.7em; }
+.prose li + li { margin-top: .25em; }
+.prose li::marker { color: var(--muted); }
+.prose li :is(ol, ul) { margin: .25em 0; }
+.prose blockquote { border-left: 2px solid var(--mauve); padding-left: 1.2em; }
+.prose blockquote p { color: var(--muted); }
+.prose code { font-family: var(--mono); hyphens: none; }
+.prose :not(pre) > code {
+  padding: .12em .3em;
+  color: var(--mauve);
+  background: var(--base);
+  border-radius: .2em;
+  font-size: .94em;
+}
+.prose pre {
+  position: relative;
+  border: 1px dashed var(--line);
+  background: var(--base);
+  color: var(--text);
+  font: 1rem/1.5 "Hack Nerd Font Mono", "Hack Nerd Symbols", var(--mono);
+  tab-size: 4;
+  white-space: pre;
+  text-align: start;
+}
+.prose pre > code { font-family: inherit; }
+.prose pre > code, .prose pre:not(:has(> code)) {
+  display: block;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) var(--base);
+  padding: 1rem;
+}
+/* Put the two plus signs at opposite ends of each rail. */
+.prose pre::before, .prose pre::after {
+  content: "+ +" / "";
+  position: absolute;
+  inset-inline: -.5ch;
+  color: var(--muted);
+  font: 1rem/1 var(--mono);
+  white-space: normal;
+  text-align-last: justify;
+  pointer-events: none;
+  user-select: none;
+}
+.prose pre::before { top: -.5em; }
+.prose pre::after { bottom: -.5em; }
+.prose pre > code[data-lang]:not([data-lang="plain"])::before {
+  content: "[ " attr(data-lang) " ]";
+  position: absolute;
+  top: -.5em;
+  left: .85rem;
+  padding-inline: .35em;
+  background: var(--base);
+  color: var(--muted);
+  font: 1rem/1 var(--topaz);
+  pointer-events: none;
+  user-select: none;
+}
+.prose img { max-width: 100%; height: auto; }
+figure img { display: block; margin-inline: auto; }
+.prose figure { text-align: center; }
+figure a { display: inline-block; max-width: 100%; vertical-align: top; cursor: zoom-in; }
+figcaption { margin-top: .55em; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: .45em .85em; border: 1px solid var(--line); text-align: left; overflow-wrap: normal; }
+th { background: var(--base); }

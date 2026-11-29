@@ -1,0 +1,11 @@
+base_url = "https://niels.ing"
+title = "niels.ing"
+description = "Writing about CTF challenges, vulnerabilities, and random things I find interesting."
+generate_feeds = true
+feed_filenames = ["index.xml"]
+# Treat template syntax inside technical examples as literal Markdown.
+skip_content_templating = ["**/*.md"]
+
+[markdown.highlighting]
+theme = "catppuccin-macchiato"
+style = "inline"

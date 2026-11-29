@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title }} · {{ config.title }}</title>
+  <link rel="canonical" href="{{ get_url(path='/', trailing_slash=true) }}#about">
+  <script>location.replace("../" + (location.hash || "#about"));</script>
+  <noscript><meta http-equiv="refresh" content="0; url=../#about"></noscript>
+</head>
+<body><a href="../#about">{{ page.title }}</a></body>
+</html>

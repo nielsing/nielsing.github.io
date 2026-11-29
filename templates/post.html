@@ -1,0 +1,27 @@
+{% extends "with-contours.html" %}
+{% block content %}
+  <article class="post" aria-labelledby="post-title" lang="{{ page.extra.language | default(value=lang) }}">
+    <h1 id="post-title" class="post-title"><span>{{ page.title }}</span></h1>
+    <div class="post-frame">
+      <div class="frame-edge" aria-hidden="true"></div>
+      {% if page.date %}
+        <time class="post-date" datetime="{{ page.date | date(format='%F') }}">{{ page.date | date(format="%d %b %Y") }}</time>
+      {% endif %}
+      {% if page.extra.intro_art %}
+        {% set art = get_section(path=page.colocated_path ~ page.extra.intro_art) %}
+        <figure class="intro-art">{{ art.content | safe }}</figure>
+      {% endif %}
+      <div class="prose">
+        {% if page.extra.intro_image %}
+          <figure>
+            <a href="{{ page.extra.intro_image.src }}">
+              <img src="{{ page.extra.intro_image.src }}" alt="{{ page.extra.intro_image.alt | default(value='Open intro image') }}">
+            </a>
+          </figure>
+        {% endif %}
+        {{ page.content | safe }}
+      </div>
+      <div class="frame-edge" aria-hidden="true"></div>
+    </div>
+  </article>
+{% endblock content %}

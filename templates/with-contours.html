@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block backdrop %}
+  <canvas id="contours" aria-hidden="true"></canvas>
+  <script type="module" src="{{ get_url(path='contours.js', cachebust=true) }}"></script>
+{% endblock backdrop %}
+{% block footer_extra %}
+  <button type="button" id="contour-motion" hidden>Pause motion</button>
+{% endblock footer_extra %}

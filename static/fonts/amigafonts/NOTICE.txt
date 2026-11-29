@@ -1,0 +1,14 @@
+TopazPlus A500
+
+Topaz is copyright AmigaInc. The TopazPlus TrueType font is copyright
+2009 dMG of Trueschool and Divine Stylers. This is the original
+TopazPlus_a500_v1.0.ttf from the Multi Platform Amiga Fonts collection.
+
+Upstream source and distribution terms (README, section 14):
+https://github.com/rewtnull/amigafonts
+
+Upstream identifies the license as GPL with the font exception:
+https://www.gnu.org/licenses/gpl-faq.html#FontException
+
+The original font file also contains a credit request and this license URL:
+https://creativecommons.org/licenses/by-nc-sa/3.0/

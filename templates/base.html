@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181926">
+  <title>{% block title %}{% if page %}{{ page.title }} · {% endif %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% if page and page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
+  {% if current_url %}<link rel="canonical" href="{{ current_url }}">{% endif %}
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path='index.xml') }}">
+  {% if config.mode == "build" %}
+  <script async data-goatcounter="https://nielsing.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
+</head>
+<body class="{% if page %}detail{% else %}home{% endif %}">
+  {% block backdrop %}{% endblock backdrop %}
+  <header class="masthead">
+    {% block masthead %}{% include "wordmark.html" %}{% endblock masthead %}
+  </header>
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+  <footer>
+    {% if page %}<a href="{{ get_url(path='/', trailing_slash=true) }}">Posts</a>{% endif %}
+    <a href="https://github.com/nielsing">GitHub</a>
+    <a href="https://twitter.com/nielsingi">Twitter</a>
+    <a href="https://www.linkedin.com/in/nielsing/">LinkedIn</a>
+    {% block footer_extra %}{% endblock footer_extra %}
+  </footer>
+</body>
+</html>

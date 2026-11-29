@@ -1,0 +1,24 @@
+{% extends "with-contours.html" %}
+{% block content %}
+  <section class="index-frame" aria-labelledby="posts">
+    <div class="frame-edge" aria-hidden="true"></div>
+    <h1 id="posts"><span aria-hidden="true">[ </span>Posts<span aria-hidden="true"> ]</span></h1>
+    {% set posts = get_section(path="posts/_index.md") %}
+    <ol class="post-list" role="list">
+      {% for post in posts.pages %}
+      <li>
+        <h2><a href="{{ post.permalink }}" lang="{{ post.extra.language | default(value=lang) }}">{{ post.title }}</a></h2>
+        <time datetime="{{ post.date | date(format='%F') }}">{{ post.date | date(format="%d %b %Y") }}</time>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="frame-edge" aria-hidden="true"></div>
+  </section>
+  {% set about = get_page(path="about.md") %}
+  <section id="about" class="index-frame" aria-labelledby="about-title">
+    <div class="frame-edge" aria-hidden="true"></div>
+    <h2 id="about-title"><span aria-hidden="true">[ </span>{{ about.title }}<span aria-hidden="true"> ]</span></h2>
+    <div class="about-content">{{ about.content | safe }}</div>
+    <div class="frame-edge" aria-hidden="true"></div>
+  </section>
+{% endblock content %}
