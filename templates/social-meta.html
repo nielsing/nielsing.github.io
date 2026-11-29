@@ -1,0 +1,29 @@
+{% set title = config.title %}
+{% set description = config.description %}
+{% set image = get_url(path="social-card.png") %}
+{% set alt = "Niels Ingi in blue and mauve ASCII lettering on a dark background." %}
+{% if page %}
+  {% set title = page.title %}
+  {% set description = page.description | default(value=config.description) %}
+  {% if page.colocated_path and page.extra.intro_art %}
+    {% set card = "/" ~ page.colocated_path ~ "social-card.png" %}
+    {% if card in page.assets %}
+      {% set art = get_section(path=page.colocated_path ~ page.extra.intro_art) %}
+      {% set image = page.permalink ~ "social-card.png" %}
+      {% set alt = title ~ " — " ~ art.title %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+<meta property="og:type" content="{% if page %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ current_url }}">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ image }}">
+<meta name="twitter:image:alt" content="{{ alt }}">

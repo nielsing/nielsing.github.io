@@ -8,6 +8,7 @@
   <title>{% block title %}{% if page %}{{ page.title }} · {% endif %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% if page and page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
   {% if current_url %}<link rel="canonical" href="{{ current_url }}">{% endif %}
+  {% block social %}{% endblock social %}
   <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
   <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path='index.xml') }}">
   {% if config.mode == "build" %}

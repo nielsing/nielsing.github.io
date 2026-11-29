@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="$stylesheet">
+<style>
+  body {
+    width: 1200px;
+    height: 630px;
+    max-width: none;
+    margin: 0;
+    padding: 38px;
+  }
+  main {
+    position: relative;
+    height: 100%;
+    padding: 42px;
+    border: 2px dashed var(--line);
+    display: grid;
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+  .stacked {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    text-align: center;
+  }
+  .domain {
+    position: absolute;
+    top: 0;
+    left: 30px;
+    translate: 0 -50%;
+    padding: 0 10px;
+    background: var(--crust);
+    color: var(--blue);
+    font: 30px/1 var(--topaz);
+  }
+  .domain::before { content: "[ "; color: var(--muted); }
+  .domain::after { content: " ]"; color: var(--muted); }
+  h1 {
+    margin: 0;
+    font: normal 46px/1.18 var(--topaz);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .drawing {
+    container-type: size;
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+  }
+  .stacked .drawing { grid-row: 1; }
+  .drawing .ascii-art {
+    font-size: min(calc(164cqw / var(--columns)), calc(83cqh / var(--rows)));
+  }
+  .default { grid-template-columns: 1fr; }
+  .default h1 { display: none; }
+  .default .wordmark pre { font-size: 1.9cqw; }
+</style>
+<main>
+  <div class="domain">$domain</div>
+  <h1>$title</h1>
+  <div class="drawing">$art</div>
+</main>
+<script>
+  const frame = document.querySelector("main");
+  const art = frame.querySelector(".ascii-art");
+  if (art) {
+    const rows = art.textContent.trimEnd().split("\n");
+    frame.style.setProperty("--rows", rows.length);
+    const columns = Math.max(...rows.map(row => Array.from(row).length));
+    art.style.setProperty("--columns", columns);
+    frame.classList.toggle("stacked", columns > rows.length * 3.5);
+  } else {
+    frame.classList.add("default");
+  }
+</script>

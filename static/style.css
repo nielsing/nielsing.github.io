@@ -344,6 +344,21 @@ body:has(.post) footer {
 .prose :is(h2, h3, h4, h5, h6) { margin: 2em 0 .65em; line-height: 1.35; }
 .prose h2 { font-size: 1.4rem; }
 .prose h3 { font-size: 1.18rem; }
+.post .prose :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-block-start: 1rem; }
+.heading-anchor {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  margin-inline-start: .25em;
+  color: var(--blue);
+  font-size: .85em;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .heading-anchor { opacity: 0; }
+  :hover > .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
+}
 .prose :is(p, ul, ol, table, pre, blockquote, figure) { margin: 0 0 1.25rem; }
 .prose :is(ol, ul) { padding-left: 1.7em; }
 .prose li + li { margin-top: .25em; }
